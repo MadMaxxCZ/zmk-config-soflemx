@@ -60,6 +60,7 @@
     macros {
         // Right encoder click: Ctrl+Alt+U -> AHK on the active PC presses the USB switch
         // (via the Pico W). Monitor and BT profile are NOT touched.
+
         switch_usb: switch_usb {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -69,26 +70,29 @@
         };
 
         // Work PC: monitor HDMI 1 (Ctrl+Alt+1) + BT profile 1
+
         to_work: to_work {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <100>;
             tap-ms = <40>;
-            bindings = <&kp LC(LA(N1))>, <&bt BT_SEL 0>;
+            bindings = <&kp LC(LA(N1)) &bt BT_SEL 0>;
         };
 
         // Home PC: monitor DP (Ctrl+Alt+3) + BT profile 2
+
         to_home: to_home {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <100>;
             tap-ms = <40>;
-            bindings = <&kp LC(LA(N3))>, <&bt BT_SEL 1>;
+            bindings = <&kp LC(LA(N3)) &bt BT_SEL 1>;
         };
     };
 
     behaviors {
         // Right encoder: turn right (cw) -> home PC, turn left (ccw) -> work PC
+
         sr_pc: sr_pc {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -117,11 +121,11 @@
             //               | GUI | ALT  | CTRL | LOWER|  ENTER |  | SPACE | RAISE| CTRL  | ALT   | GUI  |
 
             bindings = <
-&kp N1          &kp N2  &kp N3    &kp N4    &kp N5     &kp N6                                  &kp N7     &kp N8      &kp N9     &kp N0    &kp MINUS  &kp EQUAL
-&kp TAB         &kp Q   &kp W     &kp E     &kp R      &kp T                                   &kp Y      &kp U       &kp I      &kp O     &kp P      &kp BSPC
-&kp LEFT_SHIFT  &kp A   &kp S     &kp D     &kp F      &kp G                                   &kp H      &kp J       &kp K      &kp L     &kp SEMI   &kp SQT
-&kp LEFT_SHIFT  &kp Z   &kp X     &kp C     &kp V      &kp B      &kp LS(LG(A))    &switch_usb &kp N      &kp M       &kp COMMA  &kp DOT   &kp FSLH   &kp RSHFT
-                        &kp LGUI  &kp LALT  &kp LCTRL  &kp SPACE  &mo 1            &mo 2       &kp SPACE  &kp RETURN  &kp LALT   &kp RGUI
+&kp N1          &kp N2  &kp N3    &kp N4    &kp N5     &kp N6                                   &kp N7     &kp N8      &kp N9     &kp N0    &kp MINUS  &kp EQUAL
+&kp TAB         &kp Q   &kp W     &kp E     &kp R      &kp T                                    &kp Y      &kp U       &kp I      &kp O     &kp P      &kp BSPC
+&kp LEFT_SHIFT  &kp A   &kp S     &kp D     &kp F      &kp G                                    &kp H      &kp J       &kp K      &kp L     &kp SEMI   &kp SQT
+&kp LEFT_SHIFT  &kp Z   &kp X     &kp C     &kp V      &kp B      &kp LS(LG(A))    &switch_usb  &kp N      &kp M       &kp COMMA  &kp DOT   &kp FSLH   &kp RSHFT
+                        &kp LGUI  &kp LALT  &kp LCTRL  &kp SPACE  &mo 1            &mo 2        &kp SPACE  &kp RETURN  &kp LALT   &kp RGUI
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &sr_pc>;
@@ -162,10 +166,10 @@
             //                |      |       |       |      |      |  |      |      |      |       |      |
 
             bindings = <
-&trans  &trans      &trans     &trans       &trans       &trans                      &kp LA(LC(HOME))  &kp LA(LC(END))  &kp LA(LC(PAGE_UP))  &kp LA(LC(PAGE_DOWN))  &trans   &trans
-&trans  &kp INS     &kp PSCRN  &kp K_CMENU  &trans       &trans                      &kp PG_UP         &kp HOME         &kp UP               &kp END                &kp N0   &kp DEL
-&trans  &kp LALT    &kp LCTRL  &kp LSHFT    &trans       &kp CLCK                    &kp PG_DN         &kp LEFT         &kp DOWN             &kp RIGHT              &kp DEL  &kp BSPC
-&trans  &kp K_UNDO  &kp K_CUT  &kp K_COPY   &kp K_PASTE  &trans    &trans    &trans  &trans            &trans           &trans               &trans                 &trans   &trans
+&trans  &trans      &trans     &trans       &trans       &trans                      &kp LA(LC(HOME))  &kp LA(LC(END))  &kp LA(LC(PAGE_UP))  &kp LA(LC(PAGE_DOWN))  &trans           &trans
+&trans  &kp INS     &kp PSCRN  &kp K_CMENU  &trans       &trans                      &kp PG_UP         &kp HOME         &kp UP               &kp END                &kp N0           &kp DEL
+&trans  &kp LALT    &kp LCTRL  &kp LSHFT    &trans       &kp CLCK                    &kp PG_DN         &kp LEFT         &kp DOWN             &kp RIGHT              &kp DEL          &kp BSPC
+&trans  &kp K_UNDO  &kp K_CUT  &kp K_COPY   &kp K_PASTE  &trans    &trans    &trans  &trans            &trans           &trans               &trans                 &kp RIGHT_SHIFT  &kp RIGHT_CONTROL
                     &trans     &trans       &trans       &trans    &trans    &trans  &trans            &trans           &trans               &trans
             >;
 
